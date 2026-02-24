@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   FlatList,
+  Image,
   Modal,
   Platform,
   Pressable,
@@ -10,6 +11,9 @@ import {
   TextInput,
   View,
 } from 'react-native';
+
+const flagUri = (code: string) =>
+  `https://flagcdn.com/w40/${code.toLowerCase()}.png`;
 
 export type CountryOption = {
   code: string;
@@ -171,7 +175,7 @@ export function CountryDialPicker({ value, onChange }: Props) {
   return (
     <>
       <Pressable style={styles.button} onPress={() => setVisible(true)}>
-        <Text style={styles.flag}>{value.flag}</Text>
+        <Image source={{ uri: flagUri(value.code) }} style={styles.flagImg} />
         <Text style={styles.code}>{value.dialCode}</Text>
         <Text style={styles.chevron}>▾</Text>
       </Pressable>
@@ -208,7 +212,7 @@ export function CountryDialPicker({ value, onChange }: Props) {
                 style={({ pressed }) => [styles.item, pressed && styles.itemPressed]}
                 onPress={() => handleSelect(item)}
               >
-                <Text style={styles.itemFlag}>{item.flag}</Text>
+                <Image source={{ uri: flagUri(item.code) }} style={styles.itemFlagImg} />
                 <Text style={styles.itemName}>{item.name}</Text>
                 <Text style={styles.itemCode}>{item.dialCode}</Text>
               </Pressable>
@@ -233,7 +237,7 @@ const styles = StyleSheet.create({
     height: 48,
     gap: 6,
   },
-  flag: { fontSize: 20 },
+  flagImg: { width: 28, height: 20, borderRadius: 2 },
   code: { fontSize: 15, color: '#111827', fontWeight: '500' },
   chevron: { fontSize: 12, color: '#6B7280' },
 
@@ -273,7 +277,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   itemPressed: { backgroundColor: '#F3F4F6' },
-  itemFlag: { fontSize: 22, width: 32 },
+  itemFlagImg: { width: 32, height: 22, borderRadius: 2 },
   itemName: { flex: 1, fontSize: 15, color: '#111827' },
   itemCode: { fontSize: 14, color: '#6B7280', fontWeight: '500' },
   separator: { height: 1, backgroundColor: '#F3F4F6', marginLeft: 60 },
