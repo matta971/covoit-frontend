@@ -11,14 +11,15 @@ import {
   Text,
   View,
 } from 'react-native';
-import CountryPicker, {
-  type Country,
-  type CountryCode,
-} from 'react-native-country-picker-modal';
 import { authApi } from '@/src/lib/api';
 import { useAuthStore } from '@/src/store/auth';
 import { Button } from '@/src/components/ui/Button';
 import { Input } from '@/src/components/ui/Input';
+import {
+  CountryDialPicker,
+  DEFAULT_COUNTRY,
+  type CountryOption,
+} from '@/src/components/ui/CountryDialPicker';
 
 export default function RegisterScreen() {
   const router = useRouter();
@@ -27,16 +28,8 @@ export default function RegisterScreen() {
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [countryCode, setCountryCode] = useState<CountryCode>('FR');
-  const [dialCode, setDialCode] = useState('+33');
+  const [country, setCountry] = useState<CountryOption>(DEFAULT_COUNTRY);
   const [phoneNumber, setPhoneNumber] = useState('');
-  const [pickerVisible, setPickerVisible] = useState(false);
-
-  const onSelectCountry = (country: Country) => {
-    setCountryCode(country.cca2);
-    setDialCode(`+${country.callingCode[0]}`);
-    setPickerVisible(false);
-  };
 
   const { mutate, isPending, error } = useMutation({
     mutationFn: () =>
@@ -44,7 +37,7 @@ export default function RegisterScreen() {
         email: email.trim(),
         password,
         displayName: displayName.trim(),
-        phoneDialCode: dialCode,
+        phoneDialCode: country.dialCode,
         phoneNumber: phoneNumber.trim(),
       }),
     onSuccess: async (tokens) => {
@@ -101,30 +94,11 @@ export default function RegisterScreen() {
             placeholder="••••••••••••"
           />
 
+          <Text style={styles.phoneLabel}>Téléphone</Text>
           <View style={styles.phoneRow}>
-            <View style={styles.dialWrapper}>
-              <Text style={styles.phoneLabel}>Indicatif</Text>
-              <Pressable
-                style={styles.dialButton}
-                onPress={() => setPickerVisible(true)}
-              >
-                <CountryPicker
-                  countryCode={countryCode}
-                  withFlag
-                  withCallingCode
-                  withFilter
-                  withEmoji
-                  onSelect={onSelectCountry}
-                  visible={pickerVisible}
-                  onClose={() => setPickerVisible(false)}
-                />
-                <Text style={styles.dialCodeText}>{dialCode}</Text>
-              </Pressable>
-            </View>
-
+            <CountryDialPicker value={country} onChange={setCountry} />
             <View style={styles.phoneNumberWrapper}>
               <Input
-                label="Numéro de téléphone"
                 value={phoneNumber}
                 onChangeText={setPhoneNumber}
                 keyboardType="phone-pad"
@@ -165,29 +139,17 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   errorBoxText: { color: '#DC2626', fontSize: 14 },
-  phoneRow: { flexDirection: 'row', gap: 12, alignItems: 'flex-end' },
-  dialWrapper: { width: 110 },
   phoneLabel: {
     fontSize: 14,
     fontWeight: '600',
     color: '#374151',
     marginBottom: 6,
   },
-  dialButton: {
+  phoneRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#D1D5DB',
-    borderRadius: 10,
-    backgroundColor: '#FFFFFF',
-    paddingHorizontal: 10,
-    height: 48,
-    gap: 4,
-  },
-  dialCodeText: {
-    fontSize: 15,
-    color: '#111827',
-    fontWeight: '500',
+    gap: 12,
+    marginBottom: 16,
   },
   phoneNumberWrapper: { flex: 1 },
   footer: { flexDirection: 'row', justifyContent: 'center', marginTop: 20 },
