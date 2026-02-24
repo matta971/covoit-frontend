@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -11,6 +11,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import PhoneInput from 'react-native-phone-number-input';
 import { authApi } from '@/src/lib/api';
 import { useAuthStore } from '@/src/store/auth';
 import { Button } from '@/src/components/ui/Button';
@@ -19,22 +20,26 @@ import { Input } from '@/src/components/ui/Input';
 export default function RegisterScreen() {
   const router = useRouter();
   const setTokens = useAuthStore((s) => s.setTokens);
+  const phoneRef = useRef<PhoneInput>(null);
 
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [dialCode, setDialCode] = useState('+33');
-  const [phoneNumber, setPhoneNumber] = useState('');
+  const [formattedPhone, setFormattedPhone] = useState('');
 
   const { mutate, isPending, error } = useMutation({
-    mutationFn: () =>
-      authApi.register({
+    mutationFn: () => {
+      const callingCode = phoneRef.current?.getCallingCode() ?? '33';
+      const phoneData = phoneRef.current?.getNumberAfterPossiblyEliminatingZero();
+      const number = phoneData?.number ?? formattedPhone;
+      return authApi.register({
         email: email.trim(),
         password,
         displayName: displayName.trim(),
-        phoneDialCode: dialCode.trim(),
-        phoneNumber: phoneNumber.trim(),
-      }),
+        phoneDialCode: `+${callingCode}`,
+        phoneNumber: number.trim(),
+      });
+    },
     onSuccess: async (tokens) => {
       await setTokens(tokens.accessToken, tokens.refreshToken, tokens.userId);
       router.replace('/search');
@@ -42,7 +47,7 @@ export default function RegisterScreen() {
   });
 
   const apiError = error as Error | null;
-  const isValid = !!(displayName && email && password.length >= 12 && phoneNumber);
+  const isValid = !!(displayName && email && password.length >= 12 && formattedPhone);
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -89,26 +94,19 @@ export default function RegisterScreen() {
             placeholder="••••••••••••"
           />
 
-          <View style={styles.phoneRow}>
-            <View style={styles.dialWrapper}>
-              <Input
-                label="Indicatif"
-                value={dialCode}
-                onChangeText={setDialCode}
-                keyboardType="phone-pad"
-                placeholder="+33"
-              />
-            </View>
-            <View style={styles.phoneNumberWrapper}>
-              <Input
-                label="Numéro de téléphone"
-                value={phoneNumber}
-                onChangeText={setPhoneNumber}
-                keyboardType="phone-pad"
-                placeholder="6 12 34 56 78"
-              />
-            </View>
-          </View>
+          <Text style={styles.phoneLabel}>Téléphone</Text>
+          <PhoneInput
+            ref={phoneRef}
+            defaultCode="FR"
+            layout="first"
+            placeholder="6 12 34 56 78"
+            onChangeFormattedText={setFormattedPhone}
+            containerStyle={styles.phoneContainer}
+            textContainerStyle={styles.phoneTextContainer}
+            textInputStyle={styles.phoneTextInput}
+            codeTextStyle={styles.phoneCodeText}
+            flagButtonStyle={styles.phoneFlagButton}
+          />
 
           <Button
             title="Créer mon compte"
@@ -142,9 +140,39 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   errorBoxText: { color: '#DC2626', fontSize: 14 },
-  phoneRow: { flexDirection: 'row', gap: 12 },
-  dialWrapper: { width: 90 },
-  phoneNumberWrapper: { flex: 1 },
+  phoneLabel: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#374151',
+    marginBottom: 6,
+  },
+  phoneContainer: {
+    width: '100%',
+    borderWidth: 1,
+    borderColor: '#D1D5DB',
+    borderRadius: 10,
+    backgroundColor: '#FFFFFF',
+    marginBottom: 16,
+  },
+  phoneTextContainer: {
+    borderLeftWidth: 1,
+    borderLeftColor: '#D1D5DB',
+    borderRadius: 0,
+    backgroundColor: '#FFFFFF',
+    paddingVertical: 0,
+  },
+  phoneTextInput: {
+    fontSize: 15,
+    color: '#111827',
+    height: 48,
+  },
+  phoneCodeText: {
+    fontSize: 15,
+    color: '#111827',
+  },
+  phoneFlagButton: {
+    paddingHorizontal: 8,
+  },
   footer: { flexDirection: 'row', justifyContent: 'center', marginTop: 20 },
   footerText: { color: '#6B7280', fontSize: 14 },
   link: { color: '#2563EB', fontSize: 14, fontWeight: '600' },
