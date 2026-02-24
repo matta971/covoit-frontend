@@ -1,9 +1,27 @@
 import * as SecureStore from 'expo-secure-store';
+import { Platform } from 'react-native';
 import { create } from 'zustand';
 import { authApi, setAccessToken } from '../lib/api';
 import type { UserView } from '../types';
 
 const REFRESH_TOKEN_KEY = 'covoit_refresh_token';
+
+// expo-secure-store web implementation is incomplete in some environments
+// (e.g. Playwright Chromium). Fall back to localStorage on web.
+const storage = {
+  getItemAsync: (key: string) =>
+    Platform.OS === 'web'
+      ? Promise.resolve(localStorage.getItem(key))
+      : SecureStore.getItemAsync(key),
+  setItemAsync: (key: string, value: string) =>
+    Platform.OS === 'web'
+      ? (localStorage.setItem(key, value), Promise.resolve())
+      : SecureStore.setItemAsync(key, value),
+  deleteItemAsync: (key: string) =>
+    Platform.OS === 'web'
+      ? (localStorage.removeItem(key), Promise.resolve())
+      : SecureStore.deleteItemAsync(key),
+};
 
 type AuthState = {
   isAuthenticated: boolean;
@@ -27,13 +45,13 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   hydrate: async () => {
     try {
-      const stored = await SecureStore.getItemAsync(REFRESH_TOKEN_KEY);
+      const stored = await storage.getItemAsync(REFRESH_TOKEN_KEY);
       if (!stored) {
         set({ isLoading: false });
         return;
       }
       const tokens = await authApi.refresh(stored);
-      await SecureStore.setItemAsync(REFRESH_TOKEN_KEY, tokens.refreshToken);
+      await storage.setItemAsync(REFRESH_TOKEN_KEY, tokens.refreshToken);
       setAccessToken(tokens.accessToken);
       set({
         isAuthenticated: true,
@@ -42,14 +60,14 @@ export const useAuthStore = create<AuthState>((set) => ({
         isLoading: false,
       });
     } catch {
-      await SecureStore.deleteItemAsync(REFRESH_TOKEN_KEY).catch(() => {});
+      await storage.deleteItemAsync(REFRESH_TOKEN_KEY).catch(() => {});
       setAccessToken(null);
       set({ isAuthenticated: false, isLoading: false });
     }
   },
 
   setTokens: async (accessToken, refreshToken, userId) => {
-    await SecureStore.setItemAsync(REFRESH_TOKEN_KEY, refreshToken);
+    await storage.setItemAsync(REFRESH_TOKEN_KEY, refreshToken);
     setAccessToken(accessToken);
     set({ isAuthenticated: true, refreshToken, userId });
   },
@@ -59,7 +77,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     if (refreshToken) {
       await authApi.logout(refreshToken).catch(() => {});
     }
-    await SecureStore.deleteItemAsync(REFRESH_TOKEN_KEY).catch(() => {});
+    await storage.deleteItemAsync(REFRESH_TOKEN_KEY).catch(() => {});
     setAccessToken(null);
     set({ isAuthenticated: false, refreshToken: null, userId: null, user: null });
   },
