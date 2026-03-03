@@ -147,7 +147,7 @@ export const COUNTRIES: CountryOption[] = [
   { code: 'ZW', name: 'Zimbabwe', dialCode: '+263', flag: '🇿🇼' },
 ];
 
-export const DEFAULT_COUNTRY = COUNTRIES.find((c) => c.code === 'FR')!;
+export const DEFAULT_COUNTRY = COUNTRIES.find((c) => c.code === 'NC')!;
 
 type Props = {
   value: CountryOption;
