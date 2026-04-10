@@ -24,7 +24,7 @@ export function BookingCard({ booking, onCancel, canceling }: Props) {
   const canCancel = booking.status === 'REQUESTED' || booking.status === 'ACCEPTED';
 
   return (
-    <View style={styles.card}>
+    <View testID={`booking-card-${booking.bookingRequestId}`} style={styles.card}>
       <View style={styles.header}>
         <View style={styles.rideId}>
           <Ionicons name="car-outline" size={16} color="#6B7280" />
@@ -32,7 +32,7 @@ export function BookingCard({ booking, onCancel, canceling }: Props) {
             Trajet {booking.rideId.slice(0, 8)}…
           </Text>
         </View>
-        <Badge type="booking" status={booking.status} />
+        <Badge testID="booking-status" type="booking" status={booking.status} />
       </View>
 
       <Text style={styles.date}>

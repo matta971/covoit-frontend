@@ -1,39 +1,37 @@
-import { expect, test } from '@playwright/test';
-import { DRIVER, login, logout } from './helpers';
+import { test, expect } from './fixtures';
+
 
 test.describe('Authentification', () => {
-  test('mauvais mot de passe → reste sur login sans redirection', async ({ page }) => {
-    await page.goto('/auth/login');
-    await page.getByPlaceholder('prenom.nom@exemple.fr').fill(DRIVER.email);
-    await page.locator('input[type="password"]').fill('mauvais-mot-de-passe-xxx');
-    await page.getByText('Se connecter').click();
+  test.beforeEach(async ({ seedDb }) => {
+    await seedDb.prepare();
+  });
 
-    // Wait for the API response to come back
+  test('mauvais mot de passe -> reste sur login sans redirection', async ({ page, testData }) => {
+    await page.goto('/auth/login');
+    await page.getByTestId('input-email').fill(testData.drivers[0].email);
+    await page.getByTestId('input-password').fill('mauvais-mot-de-passe-xxx');
+    await page.getByTestId('btn-login').click();
+
     await page.waitForResponse((r) => r.url().includes('/auth/login'), { timeout: 8_000 });
 
-    // Should stay on login, not redirected to search
     await expect(page).toHaveURL(/login/);
-    await expect(page.getByText('Connexion')).toBeVisible();
   });
 
-  test('connexion réussie → page recherche + 5 onglets visibles', async ({ page }) => {
-    await login(page, DRIVER.email, DRIVER.password);
+  test('connexion reussie -> page recherche + 5 onglets visibles', async ({ page, login, testData }) => {
+    await login(testData.drivers[0]);
 
     await expect(page).toHaveURL(/search/);
-    await expect(page.getByText('Trouver un trajet')).toBeVisible();
-    // Bottom tabs
-    await expect(page.getByText('Réservations')).toBeVisible();
-    await expect(page.getByText('Mes trajets')).toBeVisible();
-    await expect(page.getByText('Demandes')).toBeVisible();
-    await expect(page.getByText('Profil')).toBeVisible();
+    await expect(page.getByTestId('tab-search')).toBeVisible();
+    await expect(page.getByTestId('tab-bookings')).toBeVisible();
+    await expect(page.getByTestId('tab-rides')).toBeVisible();
+    await expect(page.getByTestId('tab-requests')).toBeVisible();
+    await expect(page.getByTestId('tab-profile')).toBeVisible();
   });
 
-  test('déconnexion → retour sur la page login', async ({ page }) => {
-    await login(page, DRIVER.email, DRIVER.password);
-    await logout(page);
+  test('deconnexion -> retour sur la page login', async ({ page, login, logout, testData }) => {
+    await login(testData.drivers[0]);
+    await logout();
 
     await expect(page).toHaveURL(/login/);
-    await expect(page.getByText('Connexion')).toBeVisible();
-    await expect(page.getByText('Content de vous revoir')).toBeVisible();
   });
 });

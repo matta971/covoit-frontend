@@ -1,0 +1,46 @@
+[
+  {
+    "id": "00000000-0000-0000-0001-000000000001",
+    "role": "driver",
+    "email": "test@test.com",
+    "password": "Password1234xxx",
+    "firstName": "Jean",
+    "lastName": "Dupont",
+    "phoneDialCode": "+33",
+    "phoneNumber": "612345678",
+    "token": "mock-driver-token"
+  },
+  {
+    "id": "00000000-0000-0000-0001-000000000003",
+    "role": "driver",
+    "email": "driver2@test.com",
+    "password": "Password1234xxx",
+    "firstName": "Paul",
+    "lastName": "Bernard",
+    "phoneDialCode": "+33",
+    "phoneNumber": "611223344",
+    "token": "mock-driver2-token"
+  },
+  {
+    "id": "00000000-0000-0000-0001-000000000002",
+    "role": "passenger",
+    "email": "passager@test.com",
+    "password": "Password1234xxx",
+    "firstName": "Marie",
+    "lastName": "Martin",
+    "phoneDialCode": "+33",
+    "phoneNumber": "698765432",
+    "token": "mock-passenger-token"
+  },
+  {
+    "id": "00000000-0000-0000-0001-000000000004",
+    "role": "passenger",
+    "email": "passager2@test.com",
+    "password": "Password1234xxx",
+    "firstName": "Sophie",
+    "lastName": "Leroy",
+    "phoneDialCode": "+33",
+    "phoneNumber": "677889900",
+    "token": "mock-passenger2-token"
+  }
+]

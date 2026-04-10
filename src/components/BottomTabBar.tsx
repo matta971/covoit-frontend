@@ -7,6 +7,7 @@ type Tab = {
   path: string;
   icon: keyof typeof Ionicons.glyphMap;
   match: (pathname: string) => boolean;
+  testID: string;
 };
 
 const TABS: Tab[] = [
@@ -15,30 +16,35 @@ const TABS: Tab[] = [
     path: '/search',
     icon: 'search',
     match: (p) => p === '/search',
+    testID: 'tab-search',
   },
   {
     label: 'Réservations',
     path: '/me/bookings',
     icon: 'ticket-outline',
     match: (p) => p.startsWith('/me/bookings'),
+    testID: 'tab-bookings',
   },
   {
     label: 'Mes trajets',
     path: '/driver/rides',
     icon: 'car-outline',
     match: (p) => p.startsWith('/driver/rides'),
+    testID: 'tab-rides',
   },
   {
     label: 'Demandes',
     path: '/driver/requests',
     icon: 'people-outline',
     match: (p) => p === '/driver/requests',
+    testID: 'tab-requests',
   },
   {
     label: 'Profil',
     path: '/me',
     icon: 'person-outline',
     match: (p) => p === '/me',
+    testID: 'tab-profile',
   },
 ];
 
@@ -54,6 +60,7 @@ export function BottomTabBar() {
         return (
           <TouchableOpacity
             key={tab.path}
+            testID={tab.testID}
             style={styles.tab}
             onPress={() => router.replace(tab.path as never)}
             activeOpacity={0.7}

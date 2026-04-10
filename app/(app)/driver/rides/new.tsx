@@ -75,6 +75,7 @@ export default function NewRideScreen() {
           ) : null}
 
           <Input
+            testID="input-from"
             label="Ville de départ"
             value={from}
             onChangeText={setFrom}
@@ -83,6 +84,7 @@ export default function NewRideScreen() {
           />
 
           <Input
+            testID="input-to"
             label="Ville d'arrivée"
             value={to}
             onChangeText={setTo}
@@ -91,6 +93,7 @@ export default function NewRideScreen() {
           />
 
           <Input
+            testID="input-date"
             label="Date de départ (AAAA-MM-JJ)"
             value={date}
             onChangeText={setDate}
@@ -99,6 +102,7 @@ export default function NewRideScreen() {
           />
 
           <Input
+            testID="input-time"
             label="Heure de départ (HH:MM)"
             value={time}
             onChangeText={setTime}
@@ -107,6 +111,7 @@ export default function NewRideScreen() {
           />
 
           <Input
+            testID="input-seats"
             label="Nombre de places disponibles"
             value={seats}
             onChangeText={setSeats}
@@ -115,6 +120,7 @@ export default function NewRideScreen() {
           />
 
           <Button
+            testID="btn-publish"
             title="Publier le trajet"
             loading={isPending}
             disabled={!isValid}

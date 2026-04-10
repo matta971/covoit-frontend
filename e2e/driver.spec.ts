@@ -1,35 +1,34 @@
-import { expect, test } from '@playwright/test';
-import { DRIVER, futureDate, login, uniqueCity } from './helpers';
+import { test, expect } from './fixtures';
 
-test.describe('Driver — publier un trajet', () => {
-  test('publie un trajet et le voit apparaître dans la liste', async ({ page }) => {
-    await login(page, DRIVER.email, DRIVER.password);
 
-    const from = uniqueCity('PwParis');
-    const to = uniqueCity('PwLyon');
-    const date = futureDate(30);
+test.describe('Driver - publier un trajet', () => {
+  test.beforeEach(async ({ seedDb }) => {
+    await seedDb.prepare({ rides: [], bookings: [] });
+  });
 
-    // Navigate to driver rides tab
-    await page.getByText('Mes trajets').click();
+  test('publie un trajet et le voit apparaitre dans la liste', async ({ page, login, testData }) => {
+    const ride = testData.rides[0];
+    const [date, timePart] = ride.departureTime.replace('Z', '').split('T');
+    const time = timePart.slice(0, 5);
+
+    await login(testData.drivers[0]);
+
+    await page.getByTestId('tab-rides').click();
     await expect(page).toHaveURL(/driver\/rides/);
 
-    // Open publish form
-    await page.getByText('Publier').click();
+    await page.getByTestId('btn-publier').click();
     await expect(page.getByText('Publier un trajet')).toBeVisible();
 
-    // Fill the form
-    await page.getByPlaceholder('Paris').fill(from);
-    await page.getByPlaceholder('Lyon').fill(to);
-    await page.getByPlaceholder('2025-03-15').fill(date);
-    await page.getByPlaceholder('08:30').fill('10:00');
-    await page.getByPlaceholder('3', { exact: true }).fill('3');
+    await page.getByTestId('input-from').fill(ride.from);
+    await page.getByTestId('input-to').fill(ride.to);
+    await page.getByTestId('input-date').fill(date);
+    await page.getByTestId('input-time').fill(time);
+    await page.getByTestId('input-seats').fill(String(ride.totalSeats));
+    await page.getByTestId('btn-publish').click();
 
-    // Submit
-    await page.getByText('Publier le trajet').click();
-
-    // Back on rides list — new ride should appear
     await expect(page).toHaveURL(/driver\/rides$/, { timeout: 8_000 });
-    await expect(page.getByText(from)).toBeVisible({ timeout: 5_000 });
-    await expect(page.getByText(to)).toBeVisible();
+    await expect(page.getByTestId('ride-card').first()).toBeVisible({ timeout: 5_000 });
+    await expect(page.getByTestId('ride-card').first()).toContainText(ride.from);
+    await expect(page.getByTestId('ride-card').first()).toContainText(ride.to);
   });
 });

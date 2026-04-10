@@ -75,7 +75,7 @@ export default function DriverRideDetailScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <TouchableOpacity style={styles.back} onPress={() => router.back()}>
+      <TouchableOpacity testID="btn-back" style={styles.back} onPress={() => router.back()}>
         <Ionicons name="arrow-back" size={22} color="#111827" />
         <Text style={styles.backText}>Mes trajets</Text>
       </TouchableOpacity>
@@ -115,7 +115,7 @@ export default function DriverRideDetailScreen() {
           </Card>
 
           {/* Booking requests */}
-          <Text style={styles.sectionTitle}>Demandes de réservation</Text>
+          <Text testID="section-booking-requests" style={styles.sectionTitle}>Demandes de réservation</Text>
 
           {loadingBookings ? (
             <ActivityIndicator color="#2563EB" />
@@ -139,12 +139,14 @@ export default function DriverRideDetailScreen() {
                 {b.status === 'REQUESTED' ? (
                   <View style={styles.actions}>
                     <Button
+                      testID="btn-accept"
                       title="Accepter"
                       loading={actionId === b.bookingRequestId}
                       onPress={() => accept(b.bookingRequestId)}
                       style={styles.actionBtn}
                     />
                     <Button
+                      testID="btn-reject"
                       title="Refuser"
                       variant="danger"
                       loading={actionId === b.bookingRequestId}

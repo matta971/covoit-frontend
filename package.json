@@ -19,15 +19,19 @@
     "expo-status-bar": "~3.0.9",
     "libphonenumber-js": "^1.12.37",
     "react": "19.1.0",
+    "react-async-hook": "^3.6.1",
     "react-dom": "19.1.0",
     "react-native": "0.81.5",
+    "react-native-country-picker-modal": "^2.0.0",
     "react-native-phone-number-input": "^2.1.0",
     "react-native-web": "^0.21.0",
     "zustand": "^5.0.11"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
+    "@types/pg": "^8.20.0",
     "@types/react": "~19.1.0",
+    "pg": "^8.20.0",
     "typescript": "~5.9.2"
   },
   "private": true

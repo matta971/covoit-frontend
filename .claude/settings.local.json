@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"const b = require\\('./node_modules/expo/tsconfig.base.json'\\); console.log\\(JSON.stringify\\(b.compilerOptions, null, 2\\)\\)\")",
+      "Bash(npx tsc:*)",
+      "Bash(sed:*)",
+      "Bash(xargs grep:*)",
+      "Bash(sed -i \"s|import { login, logout } from './helpers';||g; s|import { login } from './helpers';||g\" e2e/auth.spec.ts e2e/driver.spec.ts e2e/passenger.spec.ts e2e/booking-flow.spec.ts)",
+      "Bash(sed -i \"s|import { test, expect } from './fixtures';|import { test, expect, login, logout } from './fixtures';|g\" e2e/auth.spec.ts e2e/booking-flow.spec.ts)",
+      "Bash(sed -i \"s|import { test, expect } from './fixtures';|import { test, expect, login } from './fixtures';|g\" e2e/driver.spec.ts e2e/passenger.spec.ts)"
+    ]
+  }
+}

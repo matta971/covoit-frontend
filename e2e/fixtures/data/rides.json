@@ -1,0 +1,22 @@
+[
+  {
+    "id": "00000000-0000-0000-0003-000000000001",
+    "from": "Paris",
+    "to": "Lyon",
+    "departureTime": "2030-05-15T09:00:00Z",
+    "totalSeats": 3,
+    "availableSeats": 3,
+    "driverEmail": "test@test.com",
+    "price": 25
+  },
+  {
+    "id": "00000000-0000-0000-0003-000000000002",
+    "from": "Bordeaux",
+    "to": "Toulouse",
+    "departureTime": "2030-05-20T14:00:00Z",
+    "totalSeats": 2,
+    "availableSeats": 2,
+    "driverEmail": "test@test.com",
+    "price": 15
+  }
+]

@@ -29,6 +29,7 @@ export default function DriverRidesScreen() {
         <View style={styles.header}>
           <Text style={styles.title}>Mes trajets</Text>
           <TouchableOpacity
+              testID="btn-publier"
             style={styles.fab}
             onPress={() => router.push('/driver/rides/new')}
             activeOpacity={0.8}

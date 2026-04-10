@@ -58,6 +58,7 @@ export default function ProfileScreen() {
             </Card>
 
             <Button
+              testID="btn-logout"
               title="Se déconnecter"
               variant="danger"
               loading={loggingOut}

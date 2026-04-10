@@ -48,6 +48,7 @@ export default function SearchScreen() {
           <View style={styles.filterRow}>
             <Ionicons name="location-outline" size={18} color="#6B7280" style={styles.filterIcon} />
             <TextInput
+              testID="input-from"
               style={styles.filterInput}
               placeholder="Départ"
               value={from}
@@ -59,6 +60,7 @@ export default function SearchScreen() {
           <View style={styles.filterRow}>
             <Ionicons name="flag-outline" size={18} color="#6B7280" style={styles.filterIcon} />
             <TextInput
+              testID="input-to"
               style={styles.filterInput}
               placeholder="Destination"
               value={to}
@@ -70,6 +72,7 @@ export default function SearchScreen() {
           <View style={styles.filterRow}>
             <Ionicons name="calendar-outline" size={18} color="#6B7280" style={styles.filterIcon} />
             <TextInput
+              testID="input-date"
               style={styles.filterInput}
               placeholder="Date (AAAA-MM-JJ)"
               value={date}
@@ -77,7 +80,7 @@ export default function SearchScreen() {
               placeholderTextColor="#9CA3AF"
             />
           </View>
-          <TouchableOpacity style={styles.searchBtn} onPress={handleSearch} activeOpacity={0.8}>
+          <TouchableOpacity testID="btn-search" style={styles.searchBtn} onPress={handleSearch} activeOpacity={0.8}>
             <Ionicons name="search" size={18} color="#fff" />
             <Text style={styles.searchBtnText}>Rechercher</Text>
           </TouchableOpacity>
@@ -94,7 +97,7 @@ export default function SearchScreen() {
             keyExtractor={(r) => r.rideId}
             contentContainerStyle={styles.list}
             ListEmptyComponent={
-              <Text style={styles.emptyText}>Aucun trajet trouvé.</Text>
+              <Text testID="search-empty" style={styles.emptyText}>Aucun trajet trouvé.</Text>
             }
             renderItem={({ item }) => (
               <RideCard
@@ -106,7 +109,7 @@ export default function SearchScreen() {
             )}
           />
         ) : (
-          <View style={styles.placeholder}>
+          <View testID="search-placeholder" style={styles.placeholder}>
             <Ionicons name="car-outline" size={56} color="#D1D5DB" />
             <Text style={styles.placeholderText}>
               Renseignez un départ et une destination

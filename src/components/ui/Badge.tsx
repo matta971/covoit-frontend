@@ -17,17 +17,18 @@ const RIDE_COLORS: Record<RideStatus, { bg: string; text: string; label: string 
 };
 
 type Props =
-  | { type: 'booking'; status: BookingStatus }
-  | { type: 'ride'; status: RideStatus };
+  | { type: 'booking'; status: BookingStatus; testID?: string }
+  | { type: 'ride'; status: RideStatus; testID?: string };
 
 export function Badge(props: Props) {
+  const { testID, ...rest } = props;
   const config =
-    props.type === 'booking'
-      ? BOOKING_COLORS[props.status]
-      : RIDE_COLORS[props.status];
+    rest.type === 'booking'
+      ? BOOKING_COLORS[rest.status]
+      : RIDE_COLORS[rest.status];
 
   return (
-    <View style={[styles.badge, { backgroundColor: config.bg }]}>
+    <View testID={testID} style={[styles.badge, { backgroundColor: config.bg }]}>
       <Text style={[styles.text, { color: config.text }]}>{config.label}</Text>
     </View>
   );

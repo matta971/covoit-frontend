@@ -53,6 +53,7 @@ export default function LoginScreen() {
           ) : null}
 
           <Input
+            testID="input-email"
             label="Adresse e-mail"
             value={email}
             onChangeText={setEmail}
@@ -63,6 +64,7 @@ export default function LoginScreen() {
           />
 
           <Input
+            testID="input-password"
             label="Mot de passe"
             value={password}
             onChangeText={setPassword}
@@ -71,6 +73,7 @@ export default function LoginScreen() {
           />
 
           <Button
+            testID="btn-login"
             title="Se connecter"
             onPress={() => mutate()}
             loading={isPending}

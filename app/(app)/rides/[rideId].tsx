@@ -74,7 +74,7 @@ export default function RideDetailScreen() {
   return (
     <SafeAreaView style={styles.safe}>
       {/* Back button */}
-      <TouchableOpacity style={styles.back} onPress={() => router.back()}>
+      <TouchableOpacity testID="btn-back" style={styles.back} onPress={() => router.back()}>
         <Ionicons name="arrow-back" size={22} color="#111827" />
         <Text style={styles.backText}>Retour</Text>
       </TouchableOpacity>
@@ -120,7 +120,7 @@ export default function RideDetailScreen() {
 
             {/* Action */}
             {existingBooking ? (
-              <View>
+              <View testID="booking-status">
                 <View style={styles.bookingStatus}>
                   <Text style={styles.bookingStatusLabel}>Votre réservation : </Text>
                   <Badge type="booking" status={existingBooking.status} />
@@ -137,6 +137,7 @@ export default function RideDetailScreen() {
               </View>
             ) : canBook ? (
               <Button
+                testID="btn-book"
                 title="Réserver ce trajet"
                 loading={booking}
                 onPress={() => book()}
