@@ -19,6 +19,9 @@ export function Button({ title, variant = 'primary', loading, disabled, style, .
 
   return (
     <TouchableOpacity
+      accessibilityRole="button"
+      accessibilityLabel={rest.accessibilityLabel ?? title}
+      accessibilityState={{ disabled: !!isDisabled, busy: !!loading }}
       style={[styles.base, styles[variant], isDisabled && styles.disabled, style]}
       disabled={isDisabled}
       activeOpacity={0.75}

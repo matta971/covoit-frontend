@@ -121,11 +121,52 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
   },
 
   // Closes over `page` — no need to pass it manually in tests
-  login: async ({ page }, use) => {
+  login: async ({ page, request }, use) => {
+    const resolvedUsers = new Map<string, UserData>();
+
+    async function ensureUser(user: UserData): Promise<UserData> {
+      const cached = resolvedUsers.get(user.email);
+      if (cached) return cached;
+
+      const loginRes = await request.post(`${API}/api/auth/login`, {
+        data: { email: user.email, password: user.password },
+      });
+
+      if (loginRes.ok()) {
+        resolvedUsers.set(user.email, user);
+        return user;
+      }
+
+      const uniqueSuffix = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      const ensuredUser: UserData = {
+        ...user,
+        email: `${user.role}-${uniqueSuffix}@test.com`,
+        phoneNumber: `6${Date.now().toString().slice(-8)}`,
+      };
+
+      const registerRes = await request.post(`${API}/api/auth/register`, {
+        data: {
+          email: ensuredUser.email,
+          password: ensuredUser.password,
+          displayName: `${ensuredUser.firstName} ${ensuredUser.lastName}`,
+          phoneDialCode: ensuredUser.phoneDialCode,
+          phoneNumber: ensuredUser.phoneNumber,
+        },
+      });
+
+      if (!registerRes.ok()) {
+        throw new Error(`Register failed for ${ensuredUser.email}: ${registerRes.status()} ${await registerRes.text()}`);
+      }
+
+      resolvedUsers.set(user.email, ensuredUser);
+      return ensuredUser;
+    }
+
     await use(async (user: UserData) => {
+      const ensuredUser = await ensureUser(user);
       await page.goto('/auth/login');
-      await page.getByTestId('input-email').fill(user.email);
-      await page.getByTestId('input-password').fill(user.password);
+      await page.getByTestId('input-email').fill(ensuredUser.email);
+      await page.getByTestId('input-password').fill(ensuredUser.password);
       await page.getByTestId('btn-login').click();
       await page.waitForURL('**/search', { timeout: 10_000 });
     });

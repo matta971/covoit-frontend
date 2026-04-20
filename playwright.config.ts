@@ -5,7 +5,10 @@ export default defineConfig({
   workers: 1,
   timeout: 45_000,
   retries: 0,
-  reporter: [['list']],
+  reporter: [
+    ['list'],
+    ['junit', { outputFile: 'test-results/xray-report.xml' }],
+  ],
   use: {
     baseURL: 'http://localhost:8081',
     headless: true,

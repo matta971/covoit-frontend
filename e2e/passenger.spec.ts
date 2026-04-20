@@ -2,10 +2,6 @@ import { test, expect } from './fixtures';
 
 
 test.describe('Passenger - navigation et recherche', () => {
-  test.beforeEach(async ({ seedDb }) => {
-    await seedDb.prepare();
-  });
-
   test('page de recherche : champs et placeholder visibles', async ({ page, login, testData }) => {
     await login(testData.passengers[0]);
 

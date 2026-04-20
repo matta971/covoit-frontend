@@ -10,6 +10,8 @@ export function Input({ label, error, style, ...rest }: Props) {
     <View style={styles.wrapper}>
       <Text style={styles.label}>{label}</Text>
       <TextInput
+        accessibilityLabel={rest.accessibilityLabel ?? label}
+        accessibilityHint={rest.accessibilityHint}
         style={[styles.input, error ? styles.inputError : undefined, style]}
         placeholderTextColor="#9CA3AF"
         {...rest}

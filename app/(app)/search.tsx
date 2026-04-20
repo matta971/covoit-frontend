@@ -38,17 +38,16 @@ export default function SearchScreen() {
   return (
     <SafeAreaView style={styles.safe}>
       <View style={styles.flex}>
-        {/* Header */}
         <View style={styles.header}>
-          <Text style={styles.title}>Trouver un trajet</Text>
+          <Text accessibilityRole="header" style={styles.title}>Trouver un trajet</Text>
         </View>
 
-        {/* Search filters */}
         <View style={styles.filters}>
           <View style={styles.filterRow}>
             <Ionicons name="location-outline" size={18} color="#6B7280" style={styles.filterIcon} />
             <TextInput
               testID="input-from"
+              accessibilityLabel="Départ"
               style={styles.filterInput}
               placeholder="Départ"
               value={from}
@@ -61,6 +60,7 @@ export default function SearchScreen() {
             <Ionicons name="flag-outline" size={18} color="#6B7280" style={styles.filterIcon} />
             <TextInput
               testID="input-to"
+              accessibilityLabel="Destination"
               style={styles.filterInput}
               placeholder="Destination"
               value={to}
@@ -73,6 +73,7 @@ export default function SearchScreen() {
             <Ionicons name="calendar-outline" size={18} color="#6B7280" style={styles.filterIcon} />
             <TextInput
               testID="input-date"
+              accessibilityLabel="Date"
               style={styles.filterInput}
               placeholder="Date (AAAA-MM-JJ)"
               value={date}
@@ -80,17 +81,23 @@ export default function SearchScreen() {
               placeholderTextColor="#9CA3AF"
             />
           </View>
-          <TouchableOpacity testID="btn-search" style={styles.searchBtn} onPress={handleSearch} activeOpacity={0.8}>
+          <TouchableOpacity
+            testID="btn-search"
+            accessibilityRole="button"
+            accessibilityLabel="Rechercher"
+            style={styles.searchBtn}
+            onPress={handleSearch}
+            activeOpacity={0.8}
+          >
             <Ionicons name="search" size={18} color="#fff" />
             <Text style={styles.searchBtnText}>Rechercher</Text>
           </TouchableOpacity>
         </View>
 
-        {/* Results */}
         {isFetching ? (
           <ActivityIndicator style={styles.loader} color="#2563EB" />
         ) : error ? (
-          <Text style={styles.errorText}>{(error as Error).message}</Text>
+          <Text accessibilityRole="alert" style={styles.errorText}>{(error as Error).message}</Text>
         ) : submitted && data ? (
           <FlatList<RideView>
             data={data}

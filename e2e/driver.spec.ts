@@ -2,12 +2,13 @@ import { test, expect } from './fixtures';
 
 
 test.describe('Driver - publier un trajet', () => {
-  test.beforeEach(async ({ seedDb }) => {
-    await seedDb.prepare({ rides: [], bookings: [] });
-  });
-
   test('publie un trajet et le voit apparaitre dans la liste', async ({ page, login, testData }) => {
-    const ride = testData.rides[0];
+    const suffix = Date.now().toString();
+    const ride = {
+      ...testData.rides[0],
+      from: `${testData.rides[0].from}-${suffix}`,
+      to: `${testData.rides[0].to}-${suffix}`,
+    };
     const [date, timePart] = ride.departureTime.replace('Z', '').split('T');
     const time = timePart.slice(0, 5);
 
@@ -27,8 +28,9 @@ test.describe('Driver - publier un trajet', () => {
     await page.getByTestId('btn-publish').click();
 
     await expect(page).toHaveURL(/driver\/rides$/, { timeout: 8_000 });
-    await expect(page.getByTestId('ride-card').first()).toBeVisible({ timeout: 5_000 });
-    await expect(page.getByTestId('ride-card').first()).toContainText(ride.from);
-    await expect(page.getByTestId('ride-card').first()).toContainText(ride.to);
+    const createdRideCard = page.getByTestId('ride-card').filter({ hasText: ride.from });
+    await expect(createdRideCard).toBeVisible({ timeout: 5_000 });
+    await expect(createdRideCard).toContainText(ride.from);
+    await expect(createdRideCard).toContainText(ride.to);
   });
 });

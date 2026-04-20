@@ -61,6 +61,9 @@ export function BottomTabBar() {
           <TouchableOpacity
             key={tab.path}
             testID={tab.testID}
+            accessibilityRole="tab"
+            accessibilityLabel={tab.label}
+            accessibilityState={{ selected: active }}
             style={styles.tab}
             onPress={() => router.replace(tab.path as never)}
             activeOpacity={0.7}

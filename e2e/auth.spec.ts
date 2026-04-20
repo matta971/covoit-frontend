@@ -2,10 +2,6 @@ import { test, expect } from './fixtures';
 
 
 test.describe('Authentification', () => {
-  test.beforeEach(async ({ seedDb }) => {
-    await seedDb.prepare();
-  });
-
   test('mauvais mot de passe -> reste sur login sans redirection', async ({ page, testData }) => {
     await page.goto('/auth/login');
     await page.getByTestId('input-email').fill(testData.drivers[0].email);

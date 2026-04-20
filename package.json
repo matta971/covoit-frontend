@@ -8,8 +8,11 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "test:e2e": "playwright test",
+    "test:a11y": "playwright test e2e/accessibility.spec.ts --project=chromium",
     "test:e2e:ui": "playwright test --ui",
-    "test:e2e:headed": "playwright test --headed"
+    "test:e2e:headed": "playwright test --headed",
+    "xray:import": "node import-xray.js",
+    "test:xray": "playwright test --project=chromium && node import-xray.js"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.90.21",
@@ -28,9 +31,12 @@
     "zustand": "^5.0.11"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.11.2",
     "@playwright/test": "^1.58.2",
     "@types/pg": "^8.20.0",
     "@types/react": "~19.1.0",
+    "axios": "^1.15.0",
+    "dotenv": "^17.4.2",
     "pg": "^8.20.0",
     "typescript": "~5.9.2"
   },

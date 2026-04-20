@@ -20,7 +20,14 @@ function formatDateTime(iso: string) {
 
 export function RideCard({ ride, onPress }: Props) {
   return (
-    <TouchableOpacity testID="ride-card" style={styles.card} onPress={onPress} activeOpacity={0.75}>
+    <TouchableOpacity
+      testID="ride-card"
+      accessibilityRole="button"
+      accessibilityLabel={`Trajet de ${ride.from} à ${ride.to}`}
+      style={styles.card}
+      onPress={onPress}
+      activeOpacity={0.75}
+    >
       <View style={styles.route}>
         <View style={styles.routeInner}>
           <Ionicons name="location" size={16} color="#2563EB" />

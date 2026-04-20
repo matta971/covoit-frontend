@@ -27,9 +27,11 @@ export default function DriverRidesScreen() {
     <SafeAreaView style={styles.safe}>
       <View style={styles.flex}>
         <View style={styles.header}>
-          <Text style={styles.title}>Mes trajets</Text>
+          <Text accessibilityRole="header" style={styles.title}>Mes trajets</Text>
           <TouchableOpacity
-              testID="btn-publier"
+            testID="btn-publier"
+            accessibilityRole="button"
+            accessibilityLabel="Publier un trajet"
             style={styles.fab}
             onPress={() => router.push('/driver/rides/new')}
             activeOpacity={0.8}
