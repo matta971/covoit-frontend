@@ -4,43 +4,63 @@
     "role": "driver",
     "email": "test@test.com",
     "password": "Password1234xxx",
+    "displayName": "Jean Dupont",
     "firstName": "Jean",
     "lastName": "Dupont",
     "phoneDialCode": "+33",
     "phoneNumber": "612345678",
-    "token": "mock-driver-token"
+    "status": "ACTIVE",
+    "createdAt": "2026-04-01T08:00:00Z",
+    "updatedAt": "2026-04-01T08:00:00Z",
+    "lastLoginAt": "2026-04-18T09:15:00Z",
+    "token" : "mock-token"
   },
   {
     "id": "00000000-0000-0000-0001-000000000003",
     "role": "driver",
     "email": "driver2@test.com",
     "password": "Password1234xxx",
+    "displayName": "Paul Bernard",
     "firstName": "Paul",
     "lastName": "Bernard",
     "phoneDialCode": "+33",
     "phoneNumber": "611223344",
-    "token": "mock-driver2-token"
+    "status": "ACTIVE",
+    "createdAt": "2026-04-02T08:00:00Z",
+    "updatedAt": "2026-04-02T08:00:00Z",
+    "lastLoginAt": null,
+    "token" : "mock-token"
   },
   {
     "id": "00000000-0000-0000-0001-000000000002",
     "role": "passenger",
     "email": "passager@test.com",
     "password": "Password1234xxx",
+    "displayName": "Marie Martin",
     "firstName": "Marie",
     "lastName": "Martin",
     "phoneDialCode": "+33",
     "phoneNumber": "698765432",
-    "token": "mock-passenger-token"
+    "status": "ACTIVE",
+    "createdAt": "2026-04-03T08:00:00Z",
+    "updatedAt": "2026-04-03T08:00:00Z",
+    "lastLoginAt": "2026-04-18T10:00:00Z",
+    "token" : "mock-token"
   },
   {
     "id": "00000000-0000-0000-0001-000000000004",
     "role": "passenger",
     "email": "passager2@test.com",
     "password": "Password1234xxx",
+    "displayName": "Sophie Leroy",
     "firstName": "Sophie",
     "lastName": "Leroy",
     "phoneDialCode": "+33",
     "phoneNumber": "677889900",
-    "token": "mock-passenger2-token"
+    "status": "ACTIVE",
+    "createdAt": "2026-04-04T08:00:00Z",
+    "updatedAt": "2026-04-04T08:00:00Z",
+    "lastLoginAt": null,
+    "token" : "mock-token"
   }
 ]

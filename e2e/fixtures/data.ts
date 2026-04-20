@@ -24,7 +24,6 @@ export interface RideData {
   totalSeats: number;
   availableSeats: number;
   driverEmail: string;
-  price: number;
 }
 
 export interface BookingData {

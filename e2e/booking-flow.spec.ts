@@ -7,7 +7,6 @@ test.beforeEach(async ({ seedDb }) => {
 });
 
 test('flux complet : driver publie -> passager reserve -> driver accepte', async ({ page, login, logout, testData }) => {
-  test.setTimeout(90_000);
 
   const ride = testData.rides[0];
   const [date, timePart] = ride.departureTime.replace('Z', '').split('T');
